@@ -7,8 +7,8 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --bg: #0a0d14;
-  --bg-elevated: #101521;
+  --bg: #090c12;
+  --bg-elevated: #111623;
   --border-color: rgba(255, 255, 255, 0.08);
   --text-main: #f8f7f2;
   --text-strong: #fffdf8;
@@ -17,6 +17,7 @@
   --accent-gold: #f0b769;
   --accent-cyan: #58c9df;
   --accent-lime: #84d18b;
+  --accent-rose: #e86996;
   --shadow: 0 24px 80px rgba(4, 8, 20, 0.42);
 }
 
@@ -34,7 +35,7 @@ body {
   background:
     radial-gradient(circle at top left, rgba(240, 183, 105, 0.14), transparent 24%),
     radial-gradient(circle at right 20%, rgba(17, 138, 178, 0.12), transparent 28%),
-    linear-gradient(180deg, #07090f 0%, #0a0d14 50%, #07090f 100%);
+    linear-gradient(180deg, #07090f 0%, #090c12 50%, #07090f 100%);
   color: var(--text-soft);
 }
 
