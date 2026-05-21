@@ -1,24 +1,34 @@
+import { useState } from 'react'
+import { Navigation } from './components/Navigation'
 import { MetricCard } from './components/MetricCard'
 import { SectionPanel } from './components/SectionPanel'
 import { StatusBadge } from './components/StatusBadge'
 import {
+  caseStudies,
   companyIntro,
   differentiators,
+  footerLinks,
   processSteps,
   proofPoints,
   services,
   supportAreas,
+  teamMembers,
+  testimonials,
 } from './data/dashboard'
 import './App.css'
 
 function App() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
   return (
     <div className="app-shell agency-page">
       <div className="background-orb background-orb--one" aria-hidden="true" />
       <div className="background-orb background-orb--two" aria-hidden="true" />
       <div className="background-grid" aria-hidden="true" />
 
-      <header className="topbar agency-topbar">
+      <Navigation mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
+
+      <header className="topbar agency-topbar" id="home">
         <div>
           <p className="eyebrow">{companyIntro.eyebrow}</p>
           <h1>{companyIntro.headline}</h1>
@@ -59,7 +69,7 @@ function App() {
           </div>
         </section>
 
-        <section className="content-stack">
+        <section className="content-stack" id="services">
           <SectionPanel
             eyebrow="Core services"
             title="Five ways Avidus Interactive helps customers move faster"
@@ -71,6 +81,76 @@ function App() {
                   <span className="service-card__short">{service.short}</span>
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
+                </article>
+              ))}
+            </div>
+          </SectionPanel>
+
+          <SectionPanel
+            eyebrow="Proven track record"
+            title="Case studies that show real impact"
+            description="These projects demonstrate how we turn challenges into measurable wins."
+            className="case-studies-section"
+          >
+            <div className="case-study-grid" id="case-studies">
+              {caseStudies.map((study) => (
+                <article key={study.title} className="case-study-card">
+                  <div className="case-study-card__icon">{study.icon}</div>
+                  <div>
+                    <StatusBadge label={study.category} tone="info" />
+                    <h3>{study.title}</h3>
+                  </div>
+                  <div className="case-study-grid-content">
+                    <div>
+                      <p className="case-study-label">Challenge</p>
+                      <p>{study.challenge}</p>
+                    </div>
+                    <div>
+                      <p className="case-study-label">Solution</p>
+                      <p>{study.solution}</p>
+                    </div>
+                    <div>
+                      <p className="case-study-label">Result</p>
+                      <p className="case-study-result">{study.result}</p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </SectionPanel>
+
+          <SectionPanel
+            eyebrow="Client trust"
+            title="What customers say about working with Avidus Interactive"
+            description="The outcomes speak louder than marketing claims."
+          >
+            <div className="testimonial-grid">
+              {testimonials.map((testimonial) => (
+                <article key={testimonial.author} className="testimonial-card">
+                  <p className="testimonial-quote">\"{testimonial.quote}\"</p>
+                  <div className="testimonial-author">
+                    <strong>{testimonial.author}</strong>
+                    <span>{testimonial.role}</span>
+                    <span className="testimonial-company">{testimonial.company}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </SectionPanel>
+
+          <SectionPanel
+            eyebrow="Our team"
+            title="Meet the people behind every project"
+            description="Experience, clarity, and genuine care for customer outcomes."
+            className="team-section"
+          >
+            <div className="team-grid" id="about">
+              {teamMembers.map((member) => (
+                <article key={member.name} className="team-card">
+                  <div className="team-card__avatar">{member.name.charAt(0)}</div>
+                  <h3>{member.name}</h3>
+                  <p className="team-card__role">{member.role}</p>
+                  <p className="team-card__bio">{member.bio}</p>
                 </article>
               ))}
             </div>
@@ -170,6 +250,61 @@ function App() {
           </SectionPanel>
         </section>
       </main>
+
+      <footer className="footer">
+        <div className="footer__top">
+          <div className="footer__content">
+            <div className="footer__brand">
+              <h3>Avidus Interactive</h3>
+              <p>Technology as a catalyst for business growth.</p>
+            </div>
+
+            <nav className="footer__nav">
+              <div>
+                <p className="footer__nav-title">Services</p>
+                <ul>
+                  {footerLinks.services.map((link) => (
+                    <li key={link.label}>
+                      <a href={link.href}>{link.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <p className="footer__nav-title">Company</p>
+                <ul>
+                  {footerLinks.company.map((link) => (
+                    <li key={link.label}>
+                      <a href={link.href}>{link.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <p className="footer__nav-title">Legal</p>
+                <ul>
+                  {footerLinks.legal.map((link) => (
+                    <li key={link.label}>
+                      <a href={link.href}>{link.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </nav>
+          </div>
+        </div>
+
+        <div className="footer__bottom">
+          <p>&copy; 2026 Avidus Interactive. All rights reserved.</p>
+          <div className="footer__socials">
+            <a href="#" aria-label="LinkedIn">LinkedIn</a>
+            <a href="#" aria-label="Twitter">Twitter</a>
+            <a href="#" aria-label="GitHub">GitHub</a>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }
