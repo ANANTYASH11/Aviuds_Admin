@@ -1,0 +1,77 @@
+:root {
+  color-scheme: dark;
+  font-family: 'Aptos', 'Segoe UI Variable Display', 'Trebuchet MS', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --bg: #0a0d14;
+  --bg-elevated: #101521;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-main: #f8f7f2;
+  --text-strong: #fffdf8;
+  --text-soft: #d6d5d1;
+  --muted: #a4a9b8;
+  --accent-gold: #f0b769;
+  --accent-cyan: #58c9df;
+  --accent-lime: #84d18b;
+  --shadow: 0 24px 80px rgba(4, 8, 20, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(240, 183, 105, 0.14), transparent 24%),
+    radial-gradient(circle at right 20%, rgba(17, 138, 178, 0.12), transparent 28%),
+    linear-gradient(180deg, #07090f 0%, #0a0d14 50%, #07090f 100%);
+  color: var(--text-soft);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.1;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 86%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+}
