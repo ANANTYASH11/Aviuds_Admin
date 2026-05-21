@@ -36,6 +36,9 @@ export function Navigation({ mobileMenuOpen, setMobileMenuOpen }: NavigationProp
             <a href="#about" className="navbar__link" onClick={() => setMobileMenuOpen(false)}>
               About
             </a>
+            <a href="/login" className="navbar__link navbar__link--login" onClick={() => setMobileMenuOpen(false)}>
+              Log In
+            </a>
             <a href="#contact" className="navbar__link navbar__link--cta" onClick={() => setMobileMenuOpen(false)}>
               Get Started
             </a>
