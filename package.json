@@ -1,0 +1,8 @@
+{
+  "name": "avidus-internship-portal",
+  "version": "1.0.0",
+  "description": "Root package runner for Avidus Internship Portal",
+  "scripts": {
+    "start": "npx -y concurrently \"npm run start --prefix backend\" \"npm run dev --prefix assignment-portal\""
+  }
+}
