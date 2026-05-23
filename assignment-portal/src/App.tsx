@@ -7,7 +7,7 @@ import { UserDashboard } from './pages/UserDashboard';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { useAuth } from './context/AuthContext';
 
-const ProtectedRoute = ({ children, roles }: { children: JSX.Element, roles?: string[] }) => {
+const ProtectedRoute = ({ children, roles }: { children: React.ReactElement, roles?: string[] }) => {
   const { user, loading } = useAuth();
   
   if (loading) return <div>Loading...</div>;
