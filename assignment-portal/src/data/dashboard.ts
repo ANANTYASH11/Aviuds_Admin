@@ -209,9 +209,198 @@ export const footerLinks = {
     { label: 'About', href: '#about' },
     { label: 'Team', href: '#team' },
     { label: 'Case Studies', href: '#case-studies' },
+    { label: 'Blog', href: '#blog' },
+    { label: 'Pricing', href: '#pricing' },
   ],
   legal: [
     { label: 'Privacy Policy', href: '#privacy' },
     { label: 'Terms of Service', href: '#terms' },
   ],
 }
+
+// ────────────────────────────────────────────────────
+// Trusted-by Client Logos
+// ────────────────────────────────────────────────────
+export const clientLogos = [
+  'Stripe', 'Shopify', 'Notion', 'Slack', 'Figma',
+  'Vercel', 'GitHub', 'Linear', 'Webflow', 'Framer',
+]
+
+// ────────────────────────────────────────────────────
+// Stats / Impact Counter
+// ────────────────────────────────────────────────────
+export type StatCounter = {
+  value: string
+  suffix: string
+  label: string
+}
+
+export const statsCounter: StatCounter[] = [
+  { value: '120', suffix: '+', label: 'Projects Delivered' },
+  { value: '45', suffix: '+', label: 'Enterprise Clients' },
+  { value: '98', suffix: '%', label: 'Client Retention Rate' },
+  { value: '4.9', suffix: '/5', label: 'Average Rating' },
+]
+
+// ────────────────────────────────────────────────────
+// Pricing Plans
+// ────────────────────────────────────────────────────
+export type PricingPlan = {
+  name: string
+  price: string
+  period: string
+  description: string
+  features: string[]
+  highlighted: boolean
+  cta: string
+}
+
+export const pricingPlans: PricingPlan[] = [
+  {
+    name: 'Starter',
+    price: '$2,499',
+    period: 'per project',
+    description: 'Perfect for small businesses needing a professional web presence.',
+    features: [
+      'Up to 5 responsive pages',
+      'Mobile-first design',
+      'Basic SEO setup',
+      'Contact form integration',
+      '30-day post-launch support',
+    ],
+    highlighted: false,
+    cta: 'Get Started',
+  },
+  {
+    name: 'Growth',
+    price: '$6,999',
+    period: 'per project',
+    description: 'For businesses ready to scale with advanced features and integrations.',
+    features: [
+      'Up to 15 pages with CMS',
+      'Custom animations & interactions',
+      'Advanced SEO & analytics',
+      'Third-party API integrations',
+      'E-commerce ready',
+      '90-day post-launch support',
+      'Performance optimization',
+    ],
+    highlighted: true,
+    cta: 'Most Popular',
+  },
+  {
+    name: 'Enterprise',
+    price: 'Custom',
+    period: 'tailored scope',
+    description: 'Full-scale digital transformation for complex enterprise needs.',
+    features: [
+      'Unlimited pages & modules',
+      'Custom web applications',
+      'AI & automation integration',
+      'Dedicated project manager',
+      'SLA-backed uptime guarantee',
+      '12-month support & iteration',
+      'Priority response (< 2hr)',
+      'Quarterly strategy reviews',
+    ],
+    highlighted: false,
+    cta: 'Contact Sales',
+  },
+]
+
+// ────────────────────────────────────────────────────
+// FAQ
+// ────────────────────────────────────────────────────
+export type FAQItem = {
+  question: string
+  answer: string
+}
+
+export const faqItems: FAQItem[] = [
+  {
+    question: 'How long does a typical project take?',
+    answer: 'Most projects are delivered in 4–8 weeks depending on scope. We follow an agile methodology with weekly check-ins so you see progress from day one. Enterprise engagements with complex integrations may take 12–16 weeks.',
+  },
+  {
+    question: 'Do you work with startups or only enterprise clients?',
+    answer: 'We work with businesses of all sizes. Our Starter plan is specifically designed for small businesses and startups, while our Enterprise tier handles large-scale digital transformation projects.',
+  },
+  {
+    question: 'What technologies do you use?',
+    answer: 'We specialize in React, Next.js, Node.js, and modern cloud infrastructure (AWS, Vercel, GCP). For AI projects, we leverage OpenAI, LangChain, and custom ML pipelines. We always choose the best tool for the job.',
+  },
+  {
+    question: 'Can you redesign our existing website?',
+    answer: 'Absolutely. Many of our clients come to us with an outdated site that needs a modern refresh. We handle the full redesign process — from UX audit and content strategy to final deployment and performance optimization.',
+  },
+  {
+    question: 'What does post-launch support include?',
+    answer: 'Post-launch support covers bug fixes, content updates, performance monitoring, and minor feature enhancements. Enterprise clients receive SLA-backed response times and quarterly strategy reviews.',
+  },
+  {
+    question: 'Do you offer ongoing retainers?',
+    answer: 'Yes. After project delivery, many clients move to a monthly retainer for continuous improvement, new feature development, and strategic guidance. Retainers start at $1,500/month.',
+  },
+]
+
+// ────────────────────────────────────────────────────
+// Blog / Insights
+// ────────────────────────────────────────────────────
+export type BlogPost = {
+  title: string
+  excerpt: string
+  category: string
+  date: string
+  readTime: string
+  author: string
+}
+
+export const blogPosts: BlogPost[] = [
+  {
+    title: 'Why Your Website Is Losing Customers (And How to Fix It)',
+    excerpt: 'Most businesses lose 40% of potential customers within the first 3 seconds of a page load. Here\'s what we\'ve learned from rebuilding 120+ sites.',
+    category: 'Web Strategy',
+    date: 'May 18, 2026',
+    readTime: '6 min read',
+    author: 'Alex Morrison',
+  },
+  {
+    title: 'The ROI of Process Automation: A Real-World Breakdown',
+    excerpt: 'We automated a client\'s invoice pipeline and saved them 120 hours per month. Here\'s exactly how we did it and what the numbers look like.',
+    category: 'Automation',
+    date: 'May 12, 2026',
+    readTime: '8 min read',
+    author: 'Jordan Lee',
+  },
+  {
+    title: 'Designing for Trust: UI Patterns That Convert Enterprise Clients',
+    excerpt: 'Enterprise buyers make decisions differently. Learn the 7 design patterns that build credibility and shorten sales cycles.',
+    category: 'Design',
+    date: 'May 5, 2026',
+    readTime: '5 min read',
+    author: 'Priya Kapoor',
+  },
+]
+
+// ────────────────────────────────────────────────────
+// Tech Stack
+// ────────────────────────────────────────────────────
+export type TechItem = {
+  name: string
+  category: string
+}
+
+export const techStack: TechItem[] = [
+  { name: 'React', category: 'Frontend' },
+  { name: 'Next.js', category: 'Frontend' },
+  { name: 'TypeScript', category: 'Frontend' },
+  { name: 'Node.js', category: 'Backend' },
+  { name: 'Express', category: 'Backend' },
+  { name: 'MongoDB', category: 'Database' },
+  { name: 'PostgreSQL', category: 'Database' },
+  { name: 'AWS', category: 'Cloud' },
+  { name: 'Vercel', category: 'Cloud' },
+  { name: 'Docker', category: 'DevOps' },
+  { name: 'OpenAI', category: 'AI' },
+  { name: 'Figma', category: 'Design' },
+]

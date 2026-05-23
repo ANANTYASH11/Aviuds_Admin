@@ -4,21 +4,28 @@ import { MetricCard } from '../components/MetricCard'
 import { SectionPanel } from '../components/SectionPanel'
 import { StatusBadge } from '../components/StatusBadge'
 import {
+  blogPosts,
   caseStudies,
+  clientLogos,
   companyIntro,
   differentiators,
+  faqItems,
   footerLinks,
+  pricingPlans,
   processSteps,
   proofPoints,
   services,
+  statsCounter,
   supportAreas,
   teamMembers,
+  techStack,
   testimonials,
 } from '../data/dashboard'
 import '../App.css'
 
 export const LandingPage = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [openFaq, setOpenFaq] = useState<number | null>(null)
 
   return (
     <div className="app-shell agency-page">
@@ -67,6 +74,28 @@ export const LandingPage = () => {
               />
             ))}
           </div>
+        </section>
+
+        {/* ── Trusted By Logos ── */}
+        <section className="trusted-section">
+          <p className="trusted-label">Trusted by industry leaders</p>
+          <div className="logo-ticker">
+            <div className="logo-ticker__track">
+              {[...clientLogos, ...clientLogos].map((logo, i) => (
+                <span key={i} className="logo-ticker__item">{logo}</span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Stats Counter ── */}
+        <section className="stats-section">
+          {statsCounter.map((stat) => (
+            <div key={stat.label} className="counter-card">
+              <span className="counter-value">{stat.value}<span className="counter-suffix">{stat.suffix}</span></span>
+              <span className="counter-label">{stat.label}</span>
+            </div>
+          ))}
         </section>
 
         <section className="content-stack animate-fade-in-up delay-400" id="services">
@@ -202,6 +231,107 @@ export const LandingPage = () => {
             </div>
           </SectionPanel>
 
+          {/* ── Tech Stack ── */}
+          <SectionPanel
+            eyebrow="Technology"
+            title="Built with modern, battle-tested tools"
+            description="We use an industry-leading stack to deliver fast, scalable, and maintainable solutions."
+          >
+            <div className="tech-grid" id="tech">
+              {techStack.map((tech) => (
+                <div key={tech.name} className="tech-chip">
+                  <span className="tech-chip__name">{tech.name}</span>
+                  <span className="tech-chip__category">{tech.category}</span>
+                </div>
+              ))}
+            </div>
+          </SectionPanel>
+
+          {/* ── Pricing ── */}
+          <SectionPanel
+            eyebrow="Pricing"
+            title="Transparent pricing. No hidden fees."
+            description="Choose a plan that fits your needs. Every project includes strategy, design, development, and launch."
+          >
+            <div className="pricing-grid" id="pricing">
+              {pricingPlans.map((plan) => (
+                <article key={plan.name} className={`pricing-card ${plan.highlighted ? 'pricing-card--highlighted' : ''}`}>
+                  {plan.highlighted && <span className="pricing-badge">Most Popular</span>}
+                  <h3>{plan.name}</h3>
+                  <div className="pricing-price">
+                    <span className="pricing-amount">{plan.price}</span>
+                    <span className="pricing-period">{plan.period}</span>
+                  </div>
+                  <p className="pricing-description">{plan.description}</p>
+                  <ul className="pricing-features">
+                    {plan.features.map((f) => (
+                      <li key={f}>✓ {f}</li>
+                    ))}
+                  </ul>
+                  <a href="#contact" className={plan.highlighted ? 'primary-cta pricing-cta' : 'secondary-cta pricing-cta'}>{plan.cta}</a>
+                </article>
+              ))}
+            </div>
+          </SectionPanel>
+
+          {/* ── Blog / Insights ── */}
+          <SectionPanel
+            eyebrow="Insights"
+            title="Latest from the Avidus blog"
+            description="Practical thinking on web development, automation, and digital strategy."
+          >
+            <div className="blog-grid" id="blog">
+              {blogPosts.map((post) => (
+                <article key={post.title} className="blog-card">
+                  <div className="blog-card__meta">
+                    <StatusBadge label={post.category} tone="info" />
+                    <span className="blog-card__date">{post.date}</span>
+                  </div>
+                  <h3>{post.title}</h3>
+                  <p>{post.excerpt}</p>
+                  <div className="blog-card__footer">
+                    <span>{post.author}</span>
+                    <span className="blog-card__readtime">{post.readTime}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </SectionPanel>
+
+          {/* ── FAQ ── */}
+          <SectionPanel
+            eyebrow="FAQ"
+            title="Frequently asked questions"
+            description="Everything you need to know about working with us."
+          >
+            <div className="faq-list" id="faq">
+              {faqItems.map((item, i) => (
+                <div key={i} className={`faq-item ${openFaq === i ? 'faq-item--open' : ''}`}>
+                  <button className="faq-question" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
+                    <span>{item.question}</span>
+                    <span className="faq-icon">{openFaq === i ? '−' : '+'}</span>
+                  </button>
+                  <div className="faq-answer">
+                    <p>{item.answer}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </SectionPanel>
+
+          {/* ── Newsletter ── */}
+          <section className="newsletter-section">
+            <div className="newsletter-content">
+              <h2>Stay ahead of the curve</h2>
+              <p>Get monthly insights on web development trends, automation strategies, and digital growth. No spam, unsubscribe anytime.</p>
+              <form className="newsletter-form" onSubmit={(e) => e.preventDefault()}>
+                <input type="email" placeholder="Enter your email address" className="newsletter-input" />
+                <button type="submit" className="primary-cta newsletter-btn">Subscribe</button>
+              </form>
+              <p className="newsletter-note">Join 2,400+ founders and technical leaders.</p>
+            </div>
+          </section>
+
           <SectionPanel
             eyebrow="Project fit"
             title="Who this website is for"
@@ -240,7 +370,7 @@ export const LandingPage = () => {
           >
             <div id="contact" className="contact-cta">
               <div>
-                <p className="contact-cta__label">Let’s build something clear, modern, and useful.</p>
+                <p className="contact-cta__label">Let's build something clear, modern, and useful.</p>
                 <h3>Send the brief, define the scope, and move toward a fast first version.</h3>
               </div>
               <a className="secondary-cta" href="mailto:hello@avidusinteractive.com">
