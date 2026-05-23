@@ -373,9 +373,14 @@ export const LandingPage = () => {
                 <p className="contact-cta__label">Let's build something clear, modern, and useful.</p>
                 <h3>Send the brief, define the scope, and move toward a fast first version.</h3>
               </div>
-              <a className="secondary-cta" href="mailto:hello@avidusinteractive.com">
-                hello@avidusinteractive.com
-              </a>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', alignItems: 'flex-start' }}>
+                <a className="secondary-cta" href="mailto:info@avidusinteractive.com">
+                  info@avidusinteractive.com
+                </a>
+                <a className="secondary-cta" href="tel:+918867803291" style={{ opacity: 0.85 }}>
+                  +91 8867803291
+                </a>
+              </div>
             </div>
           </SectionPanel>
         </section>
@@ -386,7 +391,7 @@ export const LandingPage = () => {
           <div className="footer__content">
             <div className="footer__brand">
               <h3>Avidus Interactive</h3>
-              <p>Technology as a catalyst for business growth.</p>
+              <p>We help customers achieve Digital Transformation and establish AI workbench for internal and external business operations.</p>
             </div>
 
             <nav className="footer__nav">

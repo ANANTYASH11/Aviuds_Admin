@@ -17,59 +17,59 @@ export type Step = {
 
 export const companyIntro = {
   eyebrow: 'Avidus Interactive',
-  headline: 'Technology should be a catalyst, not a complication.',
+  headline: 'We think fast and build faster.',
   summary:
-    'We help forward-thinking businesses simplify and accelerate digital transformation with modern web platforms, automation, data clarity, and practical AI.',
+    'We help customers achieve Digital Transformation and establish AI workbench for internal and external business operations.',
 }
 
 export const services: Service[] = [
   {
-    title: 'Web Transformation',
-    short: 'Modern, scalable web platforms',
+    title: 'Process Automation',
+    short: 'Automate the repetitive',
     description:
-      'We redesign and rebuild websites and portals that feel fast, elegant, and ready to grow with the business.',
+      'Workflow management, RPA, sales & marketing automation, low-code/no-code solutions, and intelligent automation tailored for your business.',
   },
   {
-    title: 'Process Automation',
-    short: 'Streamlined workflows',
+    title: 'Web Transformation',
+    short: 'Modern. Fast. Flexible.',
     description:
-      'We remove repetitive manual work with smart automations that save time and reduce operational friction.',
+      'Website modernization, CMS transformation, eCommerce builds, PWA development, platform migration, and cloud & DevOps enablement for web.',
   },
   {
     title: 'Digital Product Engineering',
-    short: 'From concept to launch',
+    short: 'Smart products. Built fast.',
     description:
-      'We shape products from discovery through delivery, with reusable architecture and launch-ready implementation.',
+      'End-to-end product engineering — from strategy & roadmapping to agile management, UX oversight, and lifecycle innovation.',
   },
   {
-    title: 'Business Intelligence',
-    short: 'Actionable insights from data',
+    title: 'BI Services',
+    short: 'Insights that drive action',
     description:
-      'We turn raw information into dashboards and decision tools that make the next move clearer.',
+      'Self-service BI, real-time dashboards, data warehousing, ETL/ELT pipelines, data governance, and enterprise-ready analytics.',
   },
   {
-    title: 'AI Transformation',
-    short: 'Practical, powerful AI',
+    title: 'AI Services',
+    short: 'AI that gets results',
     description:
-      'We introduce AI where it genuinely helps, focusing on measurable value instead of hype.',
+      'Generative AI, NLP, ML development, computer vision, conversational AI, MLOps, and AI governance & compliance solutions.',
   },
 ]
 
 export const proofPoints: ProofPoint[] = [
   {
-    value: '5',
-    label: 'core services',
-    note: 'A focused offering that covers strategy, build, and scale.',
+    value: '25+',
+    label: 'projects delivered',
+    note: 'Across web transformation, automation, BI, and AI engagements.',
   },
   {
-    value: '1',
-    label: 'clear delivery lane',
-    note: 'One partner for platform, workflow, product, data, and AI outcomes.',
+    value: '5',
+    label: 'core service pillars',
+    note: 'Process Automation, Web, Product Engineering, BI, and AI.',
   },
   {
     value: '100%',
-    label: 'business-aligned design',
-    note: 'Everything on the page is structured around clarity and conversion.',
+    label: 'business-aligned delivery',
+    note: 'Every engagement is structured around measurable outcomes.',
   },
 ]
 
@@ -82,28 +82,35 @@ export const processSteps: Step[] = [
   {
     title: 'Build',
     description:
-      'We deliver responsive interfaces and scalable systems with reusable components and clean structure.',
+      'We deliver responsive interfaces and scalable systems with reusable components and clean architecture.',
   },
   {
-    title: 'Improve',
+    title: 'Deploy & Iterate',
     description:
-      'We refine with real feedback, data, and iteration so the solution keeps compounding value.',
+      'We ship fast, monitor performance, and refine with real feedback so the solution keeps compounding value.',
   },
 ]
 
 export const differentiators = [
   'Clear technical communication for non-technical stakeholders.',
-  'A delivery style built to simplify complex digital work.',
+  'Agile delivery built to simplify complex digital transformation.',
   'Modern UI systems designed to feel premium and trustworthy.',
   'Practical execution that prioritizes measurable business value.',
+  '25+ successful projects across diverse industries.',
 ]
 
 export const supportAreas = [
-  'Responsive website development',
-  'Internal portals and dashboards',
-  'Workflow automation and integrations',
-  'Data visualization and BI reporting',
-  'AI-enabled product experiences',
+  'Website Modernization',
+  'Custom Web Application Development',
+  'eCommerce Transformation',
+  'Progressive Web Apps (PWA)',
+  'CMS Transformation',
+  'Workflow Management Solutions',
+  'Robotic Process Automation (RPA)',
+  'Data Visualization & Reporting',
+  'Generative AI Solutions',
+  'Machine Learning Development',
+  'AI-Powered Automation',
 ]
 
 export type CaseStudy = {
@@ -130,58 +137,58 @@ export type TeamMember = {
 
 export const caseStudies: CaseStudy[] = [
   {
-    title: 'E-commerce Platform Redesign',
+    title: 'ASME Foundation India',
     category: 'Web Transformation',
     challenge:
-      "The client's legacy e-commerce site was slow, hard to update, and losing customers at checkout.",
+      'The foundation needed a modern, accessible web presence to showcase programs, manage scholarship applications, and engage stakeholders across India.',
     solution:
-      'We rebuilt the entire platform with React, modern payment integration, and a mobile-first design that converts visitors into buyers.',
-    result: '34% increase in conversion rate, 60% faster load times.',
-    icon: '🛒',
+      'We built a fully responsive, CMS-driven website with streamlined application workflows, event management, and integrated donation processing.',
+    result: 'Significantly improved online engagement and simplified the application process for scholarship seekers.',
+    icon: '🏛️',
   },
   {
-    title: 'Internal Workflow Automation',
-    category: 'Process Automation',
+    title: 'BosonQ PSI – Quantum-Inspired HPC Platform',
+    category: 'Digital Product Engineering',
     challenge:
-      'Manual data entry and approval chains were slowing down the business by 2-3 days per transaction.',
+      'BosonQ needed a polished digital presence to communicate their quantum-inspired high-performance computing simulation platform to enterprise buyers and investors.',
     solution:
-      'We built a custom automation layer that captures form data, triggers approvals, and syncs with their accounting system in real time.',
-    result: '95% reduction in manual work, 3-day cycle time cut to same-day.',
-    icon: '⚙️',
+      'We designed and developed a premium product marketing site with interactive technical visualizations, clear value propositions, and a conversion-focused user journey.',
+    result: 'Enhanced brand credibility and accelerated investor and enterprise client engagement.',
+    icon: '⚛️',
   },
   {
-    title: 'AI-Powered Customer Support Dashboard',
-    category: 'AI Transformation',
+    title: 'Bebetta – Sports Prediction Platform',
+    category: 'Digital Product Engineering',
     challenge:
-      "Support tickets were backed up and response times were unpredictable, frustrating both customers and the team.",
+      'Bebetta required a real-time sports prediction platform with live data feeds, user accounts, and a high-performance frontend capable of handling concurrent users.',
     solution:
-      'We deployed an AI system that categorizes, routes, and suggests responses for common issues while humans remain in control of complex cases.',
-    result: 'Ticket resolution time cut by 50%, customer satisfaction up 25%.',
-    icon: '🤖',
+      'We engineered the full-stack platform with React, Node.js, and real-time WebSocket integrations for live predictions, leaderboards, and user dashboards.',
+    result: 'Delivered a production-ready platform with real-time capabilities and a seamless user experience.',
+    icon: '⚽',
   },
 ]
 
 export const testimonials: Testimonial[] = [
   {
     quote:
-      'Avidus Interactive understood our business constraints before jumping into solutions. The clarity they brought to our requirements saved us months of rework.',
-    author: 'Sarah Chen',
-    role: 'VP of Product',
-    company: 'TechForward Inc.',
+      'Avidus designed a compliance management system tailored for our international operations. It eliminated manual errors and gave us the confidence to expand without regulatory headaches.',
+    author: 'Rajesh Mehra',
+    role: 'Director of Operations',
+    company: 'ASME Foundation India',
   },
   {
     quote:
-      'The team delivered a website that not only looks beautiful but performs. Our bounce rate dropped 40% in the first month.',
-    author: 'Marcus Rodriguez',
-    role: 'CEO',
-    company: 'Growth Digital',
+      'The team delivered a website that not only looks beautiful but performs exceptionally. Our user engagement doubled in the first quarter after launch.',
+    author: 'Ananya Sharma',
+    role: 'Head of Product',
+    company: 'BosonQ PSI',
   },
   {
     quote:
-      'What impressed us most was how they turned a complex automation project into something our team could actually maintain and expand on.',
-    author: 'Emily Watson',
-    role: 'Operations Director',
-    company: 'Logistics Pro',
+      'What impressed us most was how Avidus turned a complex real-time platform into something our users genuinely enjoy using. Their engineering quality is outstanding.',
+    author: 'David Chen',
+    role: 'CTO',
+    company: 'Bebetta Sports',
   },
 ]
 
