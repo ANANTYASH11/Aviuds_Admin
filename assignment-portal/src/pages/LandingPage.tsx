@@ -28,11 +28,11 @@ export const LandingPage = () => {
 
       <Navigation mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
 
-      <header className="topbar agency-topbar" id="home">
+      <header className="topbar agency-topbar animate-fade-in-up" id="home">
         <div>
-          <p className="eyebrow">{companyIntro.eyebrow}</p>
-          <h1>{companyIntro.headline}</h1>
-          <p className="intro-copy">{companyIntro.summary}</p>
+          <p className="eyebrow delay-100">{companyIntro.eyebrow}</p>
+          <h1 className="delay-200">{companyIntro.headline}</h1>
+          <p className="intro-copy delay-300">{companyIntro.summary}</p>
         </div>
 
         <div className="topbar-cta">
@@ -44,7 +44,7 @@ export const LandingPage = () => {
       </header>
 
       <main className="agency-layout">
-        <section className="hero-panel panel">
+        <section className="hero-panel panel animate-fade-in-up delay-200">
           <div className="hero-copy">
             <p className="panel__eyebrow">Built for businesses that want clarity</p>
             <h2>Modern web development that turns complex goals into simple digital experiences.</h2>
@@ -55,7 +55,7 @@ export const LandingPage = () => {
             </p>
           </div>
 
-          <div className="hero-highlights">
+          <div className="hero-highlights animate-slide-right delay-300">
             {proofPoints.map((point) => (
               <MetricCard
                 key={point.label}
@@ -69,7 +69,7 @@ export const LandingPage = () => {
           </div>
         </section>
 
-        <section className="content-stack" id="services">
+        <section className="content-stack animate-fade-in-up delay-400" id="services">
           <SectionPanel
             eyebrow="Core services"
             title="Five ways Avidus Interactive helps customers move faster"
