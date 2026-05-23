@@ -7,42 +7,42 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   
-  /* Premium Midnight Blue & Deep Indigo Theme */
-  --bg-main: #060813;
-  --bg-darker: #020308;
-  --bg-elevated: #0f132a;
+  /* Premium Matte Charcoal & Slate Editorial Theme */
+  --bg-main: #06090f;
+  --bg-darker: #020408;
+  --bg-elevated: #0d111a;
   
-  /* Genuine Glassmorphism Settings */
-  --glass-bg: rgba(13, 17, 39, 0.45);
-  --glass-bg-hover: rgba(20, 26, 56, 0.65);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-border-hover: rgba(255, 255, 255, 0.16);
-  --glass-highlight: rgba(255, 255, 255, 0.03);
+  /* Flat UI settings */
+  --glass-bg: #0d111a;
+  --glass-bg-hover: #121824;
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-border-hover: rgba(255, 255, 255, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.02);
   
   /* Typography */
   --font-heading: 'Outfit', sans-serif;
   --font-body: 'Inter', sans-serif;
   
   /* Refined Colors */
-  --text-main: #f8fafc;
+  --text-main: #9ca3af;
   --text-strong: #ffffff;
-  --text-soft: #cbd5e1;
-  --muted: #64748b;
+  --text-soft: #d1d5db;
+  --muted: #4b5563;
   
-  /* Premium Accent Palette */
+  /* Premium Matte Palette */
   --accent-cyan: #38bdf8;
   --accent-blue: #3b82f6;
-  --accent-indigo: #6366f1;
-  --accent-violet: #8b5cf6;
-  --accent-gold: #f59e0b;
+  --accent-indigo: #4f46e5;
+  --accent-violet: #7c3aed;
+  --accent-gold: #fbbf24;
   --accent-rose: #f43f5e;
   --accent-emerald: #10b981;
   
   /* Interactive Shadows */
-  --shadow-base: 0 4px 30px rgba(0, 0, 0, 0.4);
-  --shadow-elevated: 0 20px 50px rgba(0, 0, 0, 0.6);
-  --shadow-glow-cyan: 0 0 30px rgba(56, 189, 248, 0.25);
-  --shadow-glow-indigo: 0 0 35px rgba(99, 102, 241, 0.25);
+  --shadow-base: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-elevated: 0 12px 40px rgba(0, 0, 0, 0.5);
+  --shadow-glow-cyan: none;
+  --shadow-glow-indigo: none;
 }
 
 * {
@@ -64,33 +64,12 @@ body {
   overflow-x: hidden;
 }
 
-/* ═══════════════════════════════════════════════════
-   PREMIUM DYNAMIC BACKGROUND BLOBS
-   ═══════════════════════════════════════════════════ */
 body::before {
-  content: '';
-  position: fixed;
-  top: -10%;
-  left: -10%;
-  width: 50vw;
-  height: 50vw;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
-  z-index: -2;
-  pointer-events: none;
-  animation: float-blob-1 25s infinite alternate ease-in-out;
+  display: none;
 }
 
 body::after {
-  content: '';
-  position: fixed;
-  bottom: -10%;
-  right: -10%;
-  width: 60vw;
-  height: 60vw;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 70%);
-  z-index: -2;
-  pointer-events: none;
-  animation: float-blob-2 30s infinite alternate ease-in-out;
+  display: none;
 }
 
 /* Dynamic Grid Pattern overlay */

@@ -8,6 +8,7 @@ export const Register: React.FC = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [role, setRole] = useState('User');
   const [error, setError] = useState('');
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -15,9 +16,13 @@ export const Register: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const res = await api.post('/auth/register', { name, email, password });
+      const res = await api.post('/auth/register', { name, email, password, role });
       login(res.data);
-      navigate('/user-dashboard');
+      if (res.data.role === 'Admin') {
+        navigate('/admin-dashboard');
+      } else {
+        navigate('/user-dashboard');
+      }
     } catch (err: any) {
       setError(err.response?.data?.message || 'Registration failed');
     }
@@ -72,6 +77,30 @@ export const Register: React.FC = () => {
                 placeholder="••••••••"
                 required
               />
+            </div>
+            <div className="form-group">
+              <label htmlFor="role">Account Role</label>
+              <select
+                id="role"
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+                className="status-select"
+                style={{
+                  width: '100%',
+                  padding: '0.75rem 1rem',
+                  borderRadius: '12px',
+                  background: 'rgba(255, 255, 255, 0.03)',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  color: '#fff',
+                  outline: 'none',
+                  fontSize: '0.95rem',
+                  fontFamily: 'inherit',
+                  cursor: 'pointer'
+                }}
+              >
+                <option value="User" style={{ background: '#0a0d14', color: '#fff' }}>User (Create and Manage Own Tasks)</option>
+                <option value="Admin" style={{ background: '#0a0d14', color: '#fff' }}>Admin (Full Portal Oversight)</option>
+              </select>
             </div>
             <button type="submit" className="auth-submit primary-cta">
               Sign Up
